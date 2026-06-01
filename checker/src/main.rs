@@ -75,6 +75,10 @@ pub fn make_rules() -> Vec<Rewrite<SymbolLang, ()>> {
         rewrite!("Distribution_sub"; "(- (* ?x ?y) (* ?z ?y))" => "(* (- ?x ?z) ?y)"),
         rewrite!("Distribution_sub_reverse"; "(* (- ?x ?z) ?y)" => "(- (* ?x ?y) (* ?z ?y))"),
         rewrite!("Distribution_add_reverse"; "(* (+ ?x ?z) ?y)" => "(+ (* ?x ?y) (* ?z ?y))"),
+        rewrite!("de_morgan_and"; "(arith_xori_i1_0 (arith_andi_i1_0 ?x ?y) (arith_constant_i1_0 1))" => "(arith_ori_i1_0 (arith_xori_i1_0 ?x (arith_constant_i1_0 1)) (arith_xori_i1_0 ?y (arith_constant_i1_0 1)))"),
+        rewrite!("de_morgan_or"; "(arith_xori_i1_0 (arith_ori_i1_0 ?x ?y) (arith_constant_i1_0 1))" => "(arith_andi_i1_0 (arith_xori_i1_0 ?x (arith_constant_i1_0 1)) (arith_xori_i1_0 ?y (arith_constant_i1_0 1)))"),
+        rewrite!("de_morgan_and_inv"; "(arith_ori_i1_0 (arith_xori_i1_0 ?x (arith_constant_i1_0 1)) (arith_xori_i1_0 ?y (arith_constant_i1_0 1)))" => "(arith_xori_i1_0 (arith_andi_i1_0 ?x ?y) (arith_constant_i1_0 1))"),
+        rewrite!("de_morgan_or_inv"; "(arith_andi_i1_0 (arith_xori_i1_0 ?x (arith_constant_i1_0 1)) (arith_xori_i1_0 ?y (arith_constant_i1_0 1)))" => "(arith_xori_i1_0 (arith_ori_i1_0 ?x ?y) (arith_constant_i1_0 1))"),
         ];
 
     // let mut rules: Vec<Rewrite<SymbolLang, ()>> = vec![

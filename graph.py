@@ -207,6 +207,7 @@ def parse_operation(Dialect: Dialect, op_str: str) -> Enum:
 class DataType(Enum):
     NONE = "none"
     INDEX = "index"
+    I1 = "i1"
     I32 = "i32"
     I64 = "i64"
     F32 = "f32"
